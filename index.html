@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="robots" content="noindex">
+<title>UFC Edit Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>UFC <span>EDIT</span></h1>
+  <button id="logout" class="ghost small" hidden>Token'ı sil</button>
+</header>
+
+<main>
+  <!-- token -->
+  <section id="tokenBox" class="card" hidden>
+    <h2>Giriş</h2>
+    <p class="muted">Bu panel GitHub'daki <b>ufc-edit-cloud</b> reposunda edit başlatır. Bunun için bir
+      <b>fine-grained token</b> gerekir (repo README'sinde adım adım anlatılıyor). Token sadece bu telefonun
+      tarayıcısında saklanır.</p>
+    <label>Token
+      <input id="tokenIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
+    </label>
+    <button id="tokenSave" class="primary">Kaydet</button>
+    <p id="tokenMsg" class="msg" role="status"></p>
+  </section>
+
+  <!-- form -->
+  <section id="formBox" class="card" hidden>
+    <h2>Yeni edit</h2>
+    <form id="form" novalidate>
+      <label>Dövüşçü
+        <input name="fighter" required placeholder="Ilia Topuria" autocomplete="off">
+      </label>
+      <label>Rakip <small>(isteğe bağlı)</small>
+        <input name="opponent" placeholder="ör. Charles Oliveira" autocomplete="off">
+      </label>
+      <label>Şarkı (YouTube linki, mp3 linki ya da uploads/dosya.mp3)
+        <input name="music" required inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+      </label>
+      <label>Aralık (dk.sn-dk.sn)
+        <input name="range" required value="0.45-1.15" inputmode="decimal" autocomplete="off">
+      </label>
+      <div class="row">
+        <fieldset>
+          <legend>Stil</legend>
+          <div class="seg">
+            <label><input type="radio" name="style" value="hype" checked><span>Hype</span></label>
+            <label><input type="radio" name="style" value="aura"><span>Aura</span></label>
+          </div>
+        </fieldset>
+        <label class="grow">Şarkı modu
+          <select name="mode">
+            <option value="auto" selected>Otomatik</option>
+            <option value="lyric">Söz</option>
+            <option value="rhythm">Ritim</option>
+            <option value="hybrid">Karma</option>
+          </select>
+        </label>
+      </div>
+      <button class="primary" id="go" type="submit">Edit başlat</button>
+      <p id="formMsg" class="msg" role="status"></p>
+    </form>
+    <p class="note">YouTube, GitHub sunucusundan indirmeye izin vermiyor: dövüşçünün ve şarkının <b>paketi</b>
+      yoksa edit başarısız olur. Şarkı için mp3 linki her zaman çalışır. Bir edit 1–2,5 saat sürer.</p>
+  </section>
+
+  <!-- runs -->
+  <section id="runsBox" class="card" hidden>
+    <div class="head"><h2>Çalışan / son editler</h2><span id="runsAge" class="muted small"></span></div>
+    <ul id="runs" class="list"></ul>
+  </section>
+
+  <!-- videos -->
+  <section id="videosBox" class="card" hidden>
+    <h2>Biten videolar</h2>
+    <ul id="videos" class="list"></ul>
+    <p class="note">Video linki GitHub hesabınla açılır (repo gizli). Açılmazsa bu tarayıcıda github.com'a giriş yap.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
